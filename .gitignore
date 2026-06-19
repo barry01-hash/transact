@@ -1,0 +1,21 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+
+# Node / frontend build outputs
+node_modules/
+dist/
+coverage/
+.cache/
+
+# Misc
+*.tmp
+

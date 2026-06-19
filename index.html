@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Stellar account transaction history viewer for mainnet and testnet."
+    />
+    <meta name="theme-color" content="#07111f" />
+    <title>Stellar Network Transaction History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="shell">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">Stellar explorer</p>
+          <h1>Transaction history with a clean, review-ready workflow.</h1>
+          <p class="lede">
+            Search a Stellar account to inspect its recent successful
+            transactions on mainnet or testnet.
+          </p>
+
+          <form id="search-form" class="search" novalidate>
+            <label class="sr-only" for="account-input">Stellar account ID</label>
+            <input
+              id="account-input"
+              name="account"
+              type="text"
+              placeholder="Enter Stellar public account ID"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+
+            <label class="sr-only" for="network-select">Network</label>
+            <select id="network-select" name="network">
+              <option value="mainnet">Mainnet</option>
+              <option value="testnet">Testnet</option>
+            </select>
+
+            <button type="submit">Load history</button>
+          </form>
+
+          <div class="quick-actions">
+            <button id="demo-account" type="button" class="ghost">
+              Load demo account
+            </button>
+            <button id="refresh" type="button" class="ghost" disabled>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="stat">
+            <span class="stat-label">Network</span>
+            <strong id="network-label">Mainnet</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Visible transactions</span>
+            <strong id="count-label">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Status</span>
+            <strong id="status-label">Ready</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card results">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Latest history</p>
+            <h2 id="account-title">No account loaded</h2>
+          </div>
+          <p id="account-meta" class="meta">
+            Enter an account ID to view transaction history.
+          </p>
+        </div>
+
+        <div id="message" class="message info" aria-live="polite" aria-atomic="true">
+          Use a valid Stellar public account ID to begin.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Created</th>
+                <th>Hash</th>
+                <th>Source</th>
+                <th>Ledger</th>
+                <th>Fee</th>
+                <th>Ops</th>
+                <th>Memo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tx-body">
+              <tr class="empty-row">
+                <td colspan="8">
+                  No transactions loaded yet. Search for an account to begin.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="row-template">
+      <tr>
+        <td data-created></td>
+        <td>
+          <span class="mono" data-hash></span>
+        </td>
+        <td>
+          <span class="mono" data-source></span>
+        </td>
+        <td data-ledger></td>
+        <td data-fee></td>
+        <td data-ops></td>
+        <td data-memo></td>
+        <td>
+          <span class="badge" data-status></span>
+        </td>
+      </tr>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

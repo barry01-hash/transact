@@ -1,0 +1,41 @@
+name: Validate repository
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify expected files
+        run: |
+          set -euo pipefail
+          required_files=(
+            "README.md"
+            "LICENSE"
+            "CONTRIBUTING.md"
+            "CODE_OF_CONDUCT.md"
+            "SECURITY.md"
+            "index.html"
+            "styles.css"
+            "app.js"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+
+      - name: Basic content check
+        run: |
+          set -euo pipefail
+          grep -q "Stellar Network Transaction History" README.md
+          grep -q "Drips" README.md
+
